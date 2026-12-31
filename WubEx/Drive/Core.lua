@@ -71,7 +71,7 @@ DR.OPT_DEFAULTS = {
 	watchPublic = true, autoPublic = false,
 	-- (2.4, the author's yes of 21 Nov 2026) one whisper back to a clear public request for your place
 	-- (Drive.AutoReply); off: such a line only waits as a lead
-	autoReply = true,
+	autoReply = false, -- WubEx: automatic whispers are off until the player turns them on
 	-- (#209) also count mage portal requests for your place as summon requests (same whisper, same invite) while autoReply is on
 	answerPortals = true,
 	-- (skip below price) a public request that names a price below yours is not invited and not whispered; on for everyone

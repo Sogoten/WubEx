@@ -39,6 +39,7 @@ local _, W = ...
 local Mod = W.Module("Net.Update", {})
 
 local U = {
+	OFF = true,    -- WubEx: no in-game update notes (network versions are Wuber's; CurseForge handles updates)
 	KEEP = 86400,  -- a player's report counts for 24 h
 	MAX = 50,      -- at most 50 players remembered (a new one pushes out the oldest report)
 	NEED = 2,      -- different players needed (the founder alone is enough) ...
@@ -155,6 +156,10 @@ end
 -- The saved newer version, while it is still news to this copy (updated, or one that cannot be: it is cleared).
 local function saved()
 	local d = W.db
+	if U.OFF then
+		if type(d) == "table" then d.newer = nil end
+		return nil
+	end
 	if type(d) ~= "table" or d.newer == nil then return nil end
 	local s, v, n = d.newer, nil, nil
 	if type(s) == "table" then v, n = parse(s.ver) end
@@ -270,6 +275,7 @@ end
 -- W.HeardVersion(key, ver): a message from the player with this key (the game's sender) said this
 -- version. true when it was newer than ours and counted.
 function W.HeardVersion(key, ver)
+	if U.OFF then return false end
 	local v, n = parse(ver)
 	local my = mine()
 	if not (v and my) or n < my or not (n == my or news(n, my)) then return false end

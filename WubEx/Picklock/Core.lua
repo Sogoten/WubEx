@@ -627,6 +627,13 @@ local function Style(b, fill)
     b.label:SetTextColor(T.RGB(fill == "gold" and "ink" or "white"))
 end
 
+-- Theme labels are one line by default: let long hints wrap inside their width.
+local function Wrapped(parent, font, x, y, width)
+    local t = Text(parent, font, x, y, width)
+    t:SetWordWrap(true)
+    return t
+end
+
 -- Slim scroll bar. onScroll receives the new position, from 0 to max.
 local function ScrollBar(parent, x, y, height, onScroll)
     local bar = CreateFrame("Frame", nil, parent)
@@ -847,10 +854,10 @@ local function CreateUI(parent)
     ui.list:Hide()
 
     -- LockSmith
-    local status = Box(rogue, 16, 0, 328, 66, "card")
+    local status = Box(rogue, 16, 0, 328, 74, "card")
     ui.skill = Text(status, "GameFontNormalLarge", 14, -12, 300)
-    ui.can = Text(status, "GameFontHighlightSmall", 14, -40, 300)
-    Text(rogue, "GameFontNormal", 16, -82):SetText("Your price per box")
+    ui.can = Wrapped(status, "GameFontHighlightSmall", 14, -38, 300)
+    Text(rogue, "GameFontNormal", 16, -90):SetText("Your price per box")
     local edits = {}
     local function SavePrice()
         local g, s, c = tonumber(edits[1]:GetText()) or 0, tonumber(edits[2]:GetText()) or 0, tonumber(edits[3]:GetText()) or 0
@@ -860,7 +867,7 @@ local function CreateUI(parent)
     local values = {math.floor(p / 10000), math.floor(p % 10000 / 100), p % 100}
     for i, unit in ipairs({"|cffffd700g|r", "|cffc7c7cfs|r", "|cffeda55fc|r"}) do
         local x = 16 + (i - 1) * 112
-        local edit = Box(rogue, x, -104, 80, 32, "card", "EditBox")
+        local edit = Box(rogue, x, -112, 80, 32, "card", "EditBox")
         edit:SetFontObject("ChatFontNormal")
         edit:SetJustifyH("CENTER")
         edit:SetAutoFocus(false)
@@ -872,18 +879,18 @@ local function CreateUI(parent)
         edit:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
         edit:SetScript("OnTabPressed", function() edits[i % 3 + 1]:SetFocus() end)
         edits[i] = edit
-        Text(rogue, "GameFontNormal", x + 86, -112):SetText(unit)
+        Text(rogue, "GameFontNormal", x + 86, -120):SetText(unit)
     end
-    Text(rogue, "GameFontDisableSmall", 16, -150, 328):SetText("Stay online to receive orders. A popup appears with Invite / Decline. You go offline on logout or /reload.")
-    ui.online = Button(rogue, 16, -200, 328, 40, "Go online", ToggleOnline)
-    local post = Button(rogue, 16, -248, 328, 36, "Post ad", StartAd)
+    Wrapped(rogue, "GameFontDisableSmall", 16, -156, 328):SetText("Stay online to receive orders. A popup appears with Invite / Decline. You go offline on logout or /reload.")
+    ui.online = Button(rogue, 16, -208, 328, 40, "Go online", ToggleOnline)
+    local post = Button(rogue, 16, -256, 328, 36, "Post ad", StartAd)
     if not IsRogue() then
         post:Disable()
         post:SetAlpha(0.45)
         ui.online:Disable()
         ui.online:SetAlpha(0.45)
     end
-    Text(rogue, "GameFontDisableSmall", 16, -292, 328):SetText("Press Enter for each destination, Esc cancels. Also /picklock ad. Message and channels are in Options.")
+    Wrapped(rogue, "GameFontDisableSmall", 16, -302, 328):SetText("Post ad fills your chat box for one channel at a time: press Enter to send each, Esc cancels. Message and channels: Options. Also /picklock ad.")
 
     -- Options
     local function Check(x, y, label, store, key, width)

@@ -84,7 +84,7 @@ local ItemAt, CutAfter = UI.ItemAt, UI.CutAfter
 
 -- the list, in the order of a ride: what a driver says before it, about the gold, when it is no; then the public words and the raid's
 local GROUPS = {
-	{ id = "ride", "greet", "price", "offer", "next" },
+	{ id = "ride", "greet", "price", "offer" }, -- ("next" only ever went by itself)
 	{ id = "gold", "pay", "thanks", "tip", "short" },
 	{ id = "no", "busy", "refuse", "oops" },
 	{ id = "public", "advert", "where", "getapp" },
@@ -323,7 +323,7 @@ end
 
 -- The switch of a message that can go by itself (Drive.AutoLines): off until the driver turns it on.
 local function autoData(it, kind)
-	local words = AUTO_WORDS[kind]
+	local words = DR.AUTO_LINES and AUTO_WORDS[kind]
 	if not words then return nil end
 	it = it or {}
 	local on = DR.LineOn(kind) == true

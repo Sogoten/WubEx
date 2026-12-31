@@ -564,7 +564,7 @@ end
 
 -- the footer under the window's section (UI.Settings.Panel's st.about)
 local function aboutText()
-	return W.Lf("WubEx %s · summons on demand\n/wubex opens this app.", tostring(W.VERSION or ""))
+	return W.Lf("WubEx %s · summons on demand\n/wubex opens this app.", tostring(W.DISPLAY_VERSION or ""))
 end
 
 -- [acts]

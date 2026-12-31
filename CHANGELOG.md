@@ -2,7 +2,27 @@
 
 WubEx is a modified fork of Wuber (Copyright (c) 2026 Anita Lift), licensed under GPL-3.0-only.
 
-## Unreleased (2026-12-31)
+## 1.0.1 (2026-12-31)
+
+### Added
+- `WubEx/Media/LICENSE-MIT.txt`: the MIT notice for Wuber's textures, mentioned in `NOTICE`.
+- Credit in `NOTICE`: LockSmith Express is by Sogoten.
+
+### Changed
+- Wuber's auto-reply and ride thank-you whisper are off by default (saved choices are kept).
+- Rider lines (greeting, pay reminder) are sent only by your click.
+
+### Removed
+- Automatic sending of rider lines and the "You're next" message.
+- In-game "newer version" notes.
+
+## 1.0.0 (2026-12-31)
+
+WubEx's own version, shown in the addon list, the footer and `/wubex status`. The network version stays 4.2.0.
+
+### Fixed
+- Picklock, LockSmith page: long texts wrap instead of being cut with "...".
+- Clearer explanation of how "Post ad" works.
 
 ### Added (Picklock)
 - Picklock tab, ported from LockSmith Express 1.4.4 (MIT), with `/picklock` and `/picklock ad`.
@@ -29,10 +49,10 @@ WubEx is a modified fork of Wuber (Copyright (c) 2026 Anita Lift), licensed unde
 - Version number 4.2.0 (other players' addons gate features on it).
 
 ### Not tested
-- Step 1 tested in game: looks fine.
-- The first Picklock tab was tested in game; the new look has not been.
+- Step 1 and the redrawn Picklock tab were seen in game.
+- Text wrapping, version display and the 1.0.1 changes have not been seen in game.
 
 ## To do
-1. Test the Picklock tab in game.
-2. Check Wuber's own auto-reply against the auto-send and safeguard rules.
+1. Test 1.0.1 in game.
+2. Ask about Wuber's sounds (kept for now).
 3. Mage portals tab (new; food and water already exists).

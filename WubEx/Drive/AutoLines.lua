@@ -77,9 +77,12 @@ local function driveDB()
 	return type(d) == "table" and d or nil
 end
 
--- Whether the line `kind` goes by itself (saved per account, with the messages; off until switched on).
+-- WubEx: rider lines never go by themselves. Only auto-whisper and thank-you /w may be sent automatically.
+DR.AUTO_LINES = false
+
+-- Whether the line `kind` goes by itself.
 function DR.LineOn(kind)
-	if not KIND[kind] then return false end
+	if not DR.AUTO_LINES or not KIND[kind] then return false end
 	local d = driveDB()
 	local l = d and d.lines
 	return type(l) == "table" and l[kind] == true

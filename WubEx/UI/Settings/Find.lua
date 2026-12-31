@@ -268,7 +268,7 @@ end
 --   switches = { { id, icon, on, hidden } ... }, version, restart (W.RestartWords) }: the home, and the wide list (it shows the same sections; Help has a shorter name there)
 -- Mod.Data({ find = words, rows = Mod.searchable() }) -> { rows = the matches as they are drawn, each { m, title, where, why } }
 local function home()
-	local out = { sections = {}, switches = {}, version = W.Lf("WubEx %s · /wubex opens this app", tostring(W.VERSION or "")),
+	local out = { sections = {}, switches = {}, version = W.Lf("WubEx %s · /wubex opens this app", tostring(W.DISPLAY_VERSION or "")),
 		restart = W.RestartWords and W.RestartWords() or nil }
 	local P = Panel()
 	local function add(id, title, tip, act, short, shortTip)

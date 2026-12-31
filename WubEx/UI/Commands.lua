@@ -221,6 +221,7 @@ end
 
 -- /wuber updates [on|off]: WubExDB.updateNotes (false = off; anything else = on).
 local function updates(rest)
+	if W.Mod("Net.Update").U.OFF then return say("WubEx shows no update notes in game. Updates come from CurseForge.") end
 	local db = W.db or W.InitDB()
 	local v = (rest or ""):lower()
 	if v == "on" or v == "off" then
@@ -381,7 +382,7 @@ local function status()
 	local count = 0
 	for _ in pairs(W.drivers) do count = count + 1 end
 	local idx = W.ChannelIndex()
-	say(W.Lf("version %s.", tostring(W.VERSION)))
+	say(W.Lf("version %s.", tostring(W.DISPLAY_VERSION) .. " (network " .. tostring(W.VERSION) .. ")"))
 	if type(W.NetStatusLines) == "function" then
 		for _, line in ipairs(W.NetStatusLines()) do say(line) end -- network; drivers with their realms
 	else

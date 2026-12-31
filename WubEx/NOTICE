@@ -3,6 +3,9 @@ Modified fork of Wuber 4.2.0 (https://github.com/WuberAddon/wuber), changed by S
 Based on Wuber, Copyright (c) 2026 Anita Lift. Licensed under GPL-3.0-only (see LICENSE).
 The Wuber logo and wordmark are not included; WubEx uses its own.
 WubEx is not made or endorsed by the Wuber author.
+Wuber's textures keep the MIT License; its text is in WubEx/Media/LICENSE-MIT.txt.
+
+Picklock (WubEx/Picklock/) is ported from LockSmith Express by Sogoten, MIT License (see WubEx/Picklock/LICENSE).
 
 ---- Original Wuber NOTICE ----
 
