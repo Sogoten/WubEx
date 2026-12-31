@@ -1,1 +1,0 @@
-Copy all .tga files from LockSmithExpress\media into this folder.
