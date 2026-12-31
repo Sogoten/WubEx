@@ -31,8 +31,8 @@ local Mod = W.Module("Core.Words", {})
 
 W.Words = {
 	BLOCKED = {
-		"gold", "g0ld", "wts", "wtb", "www", "http", "https", "com", "net", "org", "cheap",
-		"cheapest", "sell", "selling", "seller", "buy", "buying", "discount", "boost", "boosting",
+		"gold", "g0ld", "wts", "wtb", "www", "http", "https", "com", "net", "org",
+		"sell", "selling", "seller", "buy", "buying", "discount", "boost", "boosting",
 		"usd", "eur", "dot", "paypal", "powerlevel", "powerleveling",
 	},
 	ANYWHERE = { "www", "http" },
