@@ -1,6 +1,6 @@
 # WubEx
 
-Summons, food and water, and lockpicking services for **WoW: Forever**, in one addon.
+Summons, food/water (Portals Soon) and lockpicking services for **WoW: Forever**, in one addon.
 
 WubEx is a modified fork of [Wuber](https://github.com/WuberAddon/wuber) by Anita Lift.
 
