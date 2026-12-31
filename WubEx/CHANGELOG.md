@@ -2,6 +2,9 @@
 
 WubEx is a modified fork of Wuber (Copyright (c) 2026 Anita Lift), licensed under GPL-3.0-only.
 
+## 1.0.2
+- Picklock: the game flashes on any whisper, group invite or trade while you are online.
+
 ## 1.0.1 (2026-12-31)
 
 ### Added

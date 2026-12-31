@@ -56,7 +56,7 @@ Wuber = W -- the one global (also read by tests and by /dump)
 -- says the plain number.
 W.VERSION = "4.2.0"
 -- WubEx's own release number, shown to players. W.VERSION above stays the network version.
-W.DISPLAY_VERSION = "1.0.1"
+W.DISPLAY_VERSION = "1.0.2"
 -- A TEST install (the build the maintainer looks at in the game before it is published) is marked by one toc line,
 -- "## X-Wuber-Test-Build: 1", that tools/test-build.py writes into the installed Wuber.toc only; the published zip
 -- never has it (tools/make_release_zip.py refuses one that does). W.VERSION stays the plain number, because Leylines

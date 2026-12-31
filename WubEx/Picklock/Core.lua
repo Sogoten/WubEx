@@ -380,11 +380,9 @@ local function AutoWhisper(text, sender, channelName, guid)
     end
 end
 
--- Flash the game when someone we auto-whispered writes back.
-local function WhisperReceived(sender, guid)
-    if not online then return end
-    local at = whispered[(guid and guid ~= "" and guid) or sender]
-    if at and Now() - at < 600 then Flash() end
+-- Flash the game on any whisper while online.
+local function WhisperReceived()
+    if online then Flash() end
 end
 
 ---------------------------------------------------------------- advert helper and thank-you
@@ -991,6 +989,9 @@ local function OnEvent(_, event, ...)
         ThankFailed((...))
     elseif event == "TRADE_SHOW" then
         tradeOpen, thanked = true, false
+        if online then Flash() end
+    elseif event == "PARTY_INVITE_REQUEST" then
+        if online then Flash() end
     elseif event == "TRADE_CLOSED" then
         tradeOpen = false
     elseif event == "UNIT_SPELLCAST_SUCCEEDED" then
@@ -1006,7 +1007,7 @@ local function OnEvent(_, event, ...)
 end
 
 local events = CreateFrame("Frame")
-for _, event in ipairs({"ADDON_LOADED", "PLAYER_LOGIN", "CHAT_MSG_ADDON", "CHAT_MSG_CHANNEL", "CHAT_MSG_YELL", "CHAT_MSG_SAY", "CHAT_MSG_WHISPER", "CHAT_MSG_SYSTEM", "TRADE_SHOW", "TRADE_CLOSED", "SPELLS_CHANGED", "SKILL_LINES_CHANGED", "PLAYER_EQUIPMENT_CHANGED", "PLAYER_LOGOUT"}) do
+for _, event in ipairs({"ADDON_LOADED", "PLAYER_LOGIN", "CHAT_MSG_ADDON", "CHAT_MSG_CHANNEL", "CHAT_MSG_YELL", "CHAT_MSG_SAY", "CHAT_MSG_WHISPER", "CHAT_MSG_SYSTEM", "TRADE_SHOW", "TRADE_CLOSED", "SPELLS_CHANGED", "SKILL_LINES_CHANGED", "PLAYER_EQUIPMENT_CHANGED", "PLAYER_LOGOUT", "PARTY_INVITE_REQUEST"}) do
     events:RegisterEvent(event)
 end
 events:SetScript("OnEvent", OnEvent)
