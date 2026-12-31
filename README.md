@@ -41,3 +41,16 @@ Commands: `/wubex` (or `/ride`), `/picklock`, `/picklock ad`.
 - Changes by Sogoten, from 2026-12-31. WubEx is not made or endorsed by the Wuber author.
 - Picklock is ported from LockSmith Express (MIT), Sogoten's own addon.
 - Wuber's textures keep the MIT License. See [NOTICE](NOTICE) and [LICENSE](LICENSE).
+
+## How ranking works (summons)
+
+- Open drivers come first, then busy, then paused. Drivers seen directly come before drivers only reported by others.
+- A driver who did not answer you or turned you down moves lower.
+- Then the listed price, cheapest first. A lowered price counts for the order after 3 minutes.
+- A free driver ranks as the cheapest only after staying Free for 3 minutes.
+- Each rider ahead or waiting counts like a 15% higher price (up to 2 ahead and 4 waiting).
+- When WubEx picks for you, fares within about 1g of the cheapest (and at most 1.5 times it) share riders. 
+- The smallest listed fare is 50s. Nobody can buy a position.
+- Service names cannot contain links or sales words such as "gold" or "sell".
+- If someone mentions Wuber in public chat, WubEx may send them one hidden addon message to find out if they are driving.
+- Wuber founder characters are still used to help find drivers on the network.
