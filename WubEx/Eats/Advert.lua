@@ -26,7 +26,7 @@ local MAX = 200 -- bytes at most (as NETK.ADVERT_MAX)
 
 -- Eats.AdvertText() -> the line with this Mage's fee in Wuber's price format ("50s", "2g 50s")
 function Eats.AdvertText()
-	return (Eats.ADVERT_LINE:format(W.Money(Eats.Fee())))
+	return (Eats.ADVERT_LINE:format(Eats.FeeText(Eats.Fee())))
 end
 
 -- Eats.AdvertPlan() -> what a click would post now: { macro = "/2 [Wuber Eats] ...", text, channel, index, base }, or

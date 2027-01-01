@@ -155,6 +155,7 @@ local function SafeField(s)
 end
 
 local function PriceText(copper)
+    if (tonumber(copper) or 0) <= 0 then return "Free" end
     local g, s, c = math.floor(copper / 10000), math.floor(copper % 10000 / 100), copper % 100
     local out = {}
     if g > 0 then out[#out + 1] = g .. "|cffffd700g|r" end

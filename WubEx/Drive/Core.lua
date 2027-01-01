@@ -106,7 +106,7 @@ DR.OPT_DEFAULTS = {
 -- (2.9.12) summonMarker, "Mark the player being summoned", is gone: the client restricts raid markers. A value saved by 2.9.5 to 2.9.11 stays unread.
 DR.OPT_LATE = { cutRule = "clicks", cutCaster = 40, watchBounty = true, showPass = false, shareNotes = true, writeEnglish = false,
 	clickersOffline = false, crewOnCall = false, scrollProtection = true, allowScrollHop = false, scrollHopFee = 5000,
-	guildHouse = false, takeTurns = false, chooseCaster = false, summonCallout = false,
+	guildHouse = false, freeRides = false, takeTurns = false, chooseCaster = false, summonCallout = false,
 	-- (2.8.2) who gets the "Already in a group" whisper and the "You can still pay by mail" whisper:
 	-- "all" (every rider, as before), "wuber" (only a rider Wuber knows runs Wuber: DR.HasWuber) or "none".
 	-- Only the whisper is filtered (Drive.Chat's DR.WhisperAllowed); the ride, the payment and the mail list are not.

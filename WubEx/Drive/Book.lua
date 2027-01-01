@@ -760,8 +760,13 @@ end
 
 -- (3.0.0) Whether "Guild rides on the house" counts in this window: the captain's word. A crew member's own switch promises nobody the
 -- captain's fare, also while their window is the one riders ask.
+-- WubEx: "Free rides for everyone" (DR.Opt("freeRides")) uses the same ride on the house, without the guild check.
+function DR.FreeRidesOn()
+	return DR.Opt("freeRides") == true and call("IsCaptain") == true
+end
+
 function DR.GuildHouseOn()
-	return DR.Opt("guildHouse") == true and call("IsCaptain") == true
+	return DR.FreeRidesOn() or (DR.Opt("guildHouse") == true and call("IsCaptain") == true)
 end
 
 -- (2.8.2) "Guild rides on the house" (Settings, Driving; DR.Opt("guildHouse"), off by default): a Wuber request from
@@ -776,7 +781,7 @@ function DR.GuildHouseRide(c, buyer)
 	if c.guildHouse then return true end
 	if not DR.GuildHouseOn() or c.gifted then return false end
 	local mate, unsure
-	if type(W.InMyGuild) == "function" then mate, unsure = W.InMyGuild(buyer or c.name) end
+	if DR.FreeRidesOn() then mate = true elseif type(W.InMyGuild) == "function" then mate, unsure = W.InMyGuild(buyer or c.name) end
 	if mate ~= true then
 		if c.key then W.LogState("pay.guild-ride", unsure and "no-the-game-has-no-guild-list-yet" or "no-not-in-my-guild", c.key, nil, "guild:" .. c.key) end
 		return false
@@ -810,7 +815,7 @@ end
 function DR.GuildHouseCheck(c)
 	if type(c) ~= "table" then return false end
 	if c.guildHouse then return true end
-	if not DR.GuildHouseBooked(c) or not DR.GuildHouseOn() or c.gifted or c.prepaid or c.walked or c.helperOf or c.cameWith then return false end
+	if not (DR.GuildHouseBooked(c) or DR.FreeRidesOn()) or not DR.GuildHouseOn() or c.gifted or c.prepaid or c.walked or c.helperOf or c.cameWith then return false end
 	if c.state == "lead" or c.state == "paid" or c.state == "done" then return false end
 	if call("Mode") == "raid" or call("NeverRider", c.key) or call("CrewRideKey", c.key) then return false end
 	if not DR.GuildHouseRide(c) then return false end
@@ -829,7 +834,9 @@ function DR.GuildHouseLook(c)
 	if type(c) ~= "table" or call("IsCaptain") ~= true then return end
 	local on = DR.GuildHouseOn() and not c.crewRide
 	local was = c.mate
-	if on and type(W.InMyGuild) == "function" then
+	if on and DR.FreeRidesOn() then
+		c.mate = true
+	elseif on and type(W.InMyGuild) == "function" then
 		local yes, unsure = W.InMyGuild(c.name)
 		if yes or not unsure then c.mate = yes == true end
 	else
@@ -895,7 +902,7 @@ function DR.GuildHouseFree(name)
 		if c.guildHouse then return true end
 		if c.gifted or c.crewRide then return false end
 	end
-	return DR.GuildHouseOn() and type(W.InMyGuild) == "function" and W.InMyGuild(name) == true
+	return DR.FreeRidesOn() or (DR.GuildHouseOn() and type(W.InMyGuild) == "function" and W.InMyGuild(name) == true)
 end
 
 -- (3.0.0) Whether that can't be said yet: the game has no guild list, or one that shows them offline (W.InMyGuild asks it for a new one).
