@@ -151,9 +151,14 @@ end
 -- The price as "best" compares it (2.9.6; W.OrderPrice: a lowered one settles first). The price is the one thing a driver is held to: it is what the player pays. A
 -- complete crew and many summons are shown on the row and decide nothing here; the riders a driver has
 -- ahead or waiting do: each makes them 15 % dearer (at most 2 ahead, 4 waiting).
+local function orderFor(d) -- WubEx: a settled free driver stands as the cheapest (1c, so that riders waiting still count)
+	if W.FreeSettled(d) then return 1 end
+	return W.OrderPrice(d)
+end
+
 local function steps(d)
 	local ahead, queue = waiting(d)
-	return W.OrderPrice(d) * (100 + 15 * math.min(2, ahead) + 15 * math.min(4, queue))
+	return orderFor(d) * (100 + 15 * math.min(2, ahead) + 15 * math.min(4, queue))
 end
 
 -- Works out what a sort compares of one driver. lead, the smaller the better: how the driver stands (W.RowStanding: open, then busy,
@@ -161,7 +166,7 @@ end
 -- ride on the house and WUBER HOUR (W.VigStanding, 0 to 4). shown: "list", the order of the driver list on the screen.
 local function look(d, best, shown)
 	if W.LetDown(d.key) or W.Unchecked(d.key) then down[d] = true end -- (2.9.14: or not known yet whether a whisper gets there)
-	cost[d], tie[d] = best and steps(d) or W.OrderPrice(d), W.TieRank(d.key)
+	cost[d], tie[d] = best and steps(d) or orderFor(d), W.TieRank(d.key)
 	if best then lead[d] = W.RowStanding(d) * 32 + (quietKeys[d.key] and 16 or 0) + (down[d] and 8 or 0) + W.VigStanding(d, shown) end
 end
 local function lookAt(list, best, shown)
@@ -191,13 +196,13 @@ local function shareCloseFares(list)
 	for _, d in ipairs(list) do
 		if d.state == "open" then
 			local g = lead[d] + (d.wuberHour == true and 256 or 0) + (W.IsFav and W.IsFav(d.key) and 512 or 0)
-			local p = W.OrderPrice(d)
+			local p = orderFor(d)
 			group[d] = g
 			if not low[g] or p < low[g] then low[g] = p end
 		end
 	end
 	for d, g in pairs(group) do
-		local p = W.OrderPrice(d)
+		local p = orderFor(d)
 		if p > low[g] and DL.FreeOnly(d) and closeTo(low[g], p) then cost[d] = low[g] * 100 end
 	end
 end
