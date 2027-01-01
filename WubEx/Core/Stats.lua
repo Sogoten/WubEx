@@ -446,9 +446,6 @@ local MEDALS = W.LWords(function() return {
 	-- (2.9.0) GLOW UP (Drive.Glow): the first time a rider's tip lit this character, and the first SUPERNOVA
 	M("firstlight", W.L["First Light"], W.L["Have a rider's tip light you up."], "ms_flame", function(s) return s.drive and (s.drive.glowTop or 0) >= 1 end, "driving"), -- the shelf draws it as a row that wraps (Shelf.lua T.ParaFit)
 	M("supernova", W.L["Supernova"], W.L["Reach SUPERNOVA."], "trophy", function(s) return s.drive and (s.drive.glowTop or 0) >= #W.GLOW.TIERS end, "driving"), -- the shelf draws it as a row that wraps (Shelf.lua T.ParaFit)
-	-- (2.9.1) WUBER HOUR: driving & riding medals
-	M("wuberhour_rider", W.L["WUBER HOUR Rider"], W.L["Take a ride during WUBER HOUR."], "ms_wuberhour_ride", function(s) return s.wuberHour == true end, "extras"), -- the shelf draws it as a row that wraps (Shelf.lua T.ParaFit)
-	M("wuberhour_driver", W.L["WUBER HOUR Driver"], W.L["Complete a summon during WUBER HOUR while opted in."], "ms_wuberhour_drive", function(s) return s.drive and s.drive.wuberHour == true end, "driving"), -- the shelf draws it as a row that wraps (Shelf.lua T.ParaFit)
 } end)
 -- The medals this player sees in the lists and counts. (3.0.0) A rider's Wuber asks for no stars any more, so the medal for them is
 -- shown only to who has it. The stars of a rider with an older Wuber still earn it.

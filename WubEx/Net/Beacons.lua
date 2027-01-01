@@ -168,7 +168,7 @@ end
 -- A record: price, place, since (when that price came), calm (steady before it), changed, hop, free (what ended by then does
 -- not count), at (last heard: the record goes PRICE_KEEP s after it, Net.Discovery), and from 1 on the older prices, oldest
 -- first ({ price, from, till }), those of one minute as one: never more than about a dozen.
-NETK.PRICE_SETTLE = 600
+NETK.PRICE_SETTLE = 180
 NETK.PRICE_SLIP = 60
 NETK.PRICE_KEEP = 720 -- (longer than any row stays listed without a word from its driver)
 fb.prices, fb.hourPrices = {}, {}
@@ -252,6 +252,7 @@ end
 -- The driver of this row has just said d.price themselves (d.dest and d.wuberHour as they are now).
 function Mod.priceHeard(d, viaComm)
 	local t, book = now(), bookOf(d)
+	if not viaComm then W.FreeHeard(d, t) end -- WubEx: how long this driver has been Free
 	local usual, r = recordOf(fb.prices, d.key, t), recordOf(book, d.key, t)
 	if not viaComm then -- (their first word here itself: nothing from the community counts)
 		if usual and usual.comm then usual = nil end
@@ -269,6 +270,26 @@ function Mod.priceHeard(d, viaComm)
 	end
 	local _, at = settle(d, t)
 	if at then priceLook(at) end
+end
+
+-- WubEx: a free driver comes first only after staying Free for PRICE_SETTLE s, as heard by this player.
+local freeBook = {} -- [key] = { since =, at = }
+function W.FreeHeard(d, t)
+	if not d.key then return end
+	local e = freeBook[d.key]
+	if not d.freeAll then
+		freeBook[d.key] = nil
+	elseif not e or t - e.at > NETK.PRICE_KEEP then
+		freeBook[d.key] = { since = t, at = t }
+	else
+		e.at = t
+	end
+end
+
+function W.FreeSettled(d)
+	local row = type(d.raw) == "table" and d.raw or d
+	local e = row.freeAll and freeBook[row.key or d.key]
+	return e and now() - e.since >= NETK.PRICE_SETTLE or false
 end
 
 -- The price a driver stands at in every order and pick: the present one, or the higher one it still settles from. Takes the
@@ -1240,7 +1261,8 @@ function heardBeacon(addr, name, key, f, proto, via, viaComm)
 	-- when the tier rose against the held one (FX.Nameplates plays the burst on a holder made just after it, e.g. 0 to LIT)
 	if heldTier ~= nil and (d.glowTier or 0) > heldTier then d.glowRoseAt = W.Now() end
 	-- 2.8.2: field 31 "1" = this driver's guild rides on the house (absent, an older driver or off: nil)
-	d.guildHouse = f[31] == "1" or nil
+	d.freeAll = f[31] == "2" or nil -- WubEx: free for everyone
+	d.guildHouse = f[31] == "1" or d.freeAll
 	-- 2.9.1: field 33 "1" = WUBER HOUR active (absent, an older driver or off: nil; never gated on W.VERSION)
 	-- (2.9.6: it counts in that hour by the realm's clock and at its price; the marks go when the hour is over)
 	d.wuberHour = f[33] == "1" and d.price <= W.WUBER_HOUR_PRICE and W.WuberHourHeard() or nil
@@ -1312,7 +1334,7 @@ end
 function W.VigStanding(d, shown)
 	local hour = d.wuberHour == true
 	local DL = W.DriverList
-	if not shown and DL and W.GuildRideWith(d) and DL.FreeOnly(type(d.raw) == "table" and d.raw or d) then return 0 end
+	if not shown and DL and W.GuildRideWith(d) and (not (type(d.raw) == "table" and d.raw or d).freeAll or W.FreeSettled(d)) and DL.FreeOnly(type(d.raw) == "table" and d.raw or d) then return 0 end
 	return hour and 2 or 4
 end
 
@@ -1650,6 +1672,7 @@ local function normaliseBeacon(b, out)
 	local glow = plain(b.glow)
 	out.glow = (not W.provider) and type(glow) == "string" and glow:match("^[0-9X]$") or nil
 	out.guildHouse = plain(b.guildHouse) == true or nil -- (2.8.2) D field 31: "Guild rides on the house"
+	out.freeAll = plain(b.freeAll) == true or nil
 	out.wuberHour = plain(b.wuberHour) == true or nil -- (2.9.1) D field 33: WUBER HOUR active
 	-- (3.0.0) the fare: Wuber's own engine has it sane (DR.char: 1g or more; WUBER HOUR's 67s; as a crew member the captain's) and
 	-- it is said as it is; another addon's goes under 1g only in WUBER HOUR
@@ -1716,7 +1739,7 @@ local function sigWith(b, price, state)
 	local glow = b.glow
 	sigParts[16] = glow == nil and "" or glow == "0" and "off" or W.GlowTier(glow)
 	-- (2.8.2) GUILD RIDES ON THE HOUSE: its own part, after the GLOW UP tier
-	sigParts[17] = b.guildHouse and "g" or ""
+	sigParts[17] = b.freeAll and "f" or b.guildHouse and "g" or ""
 	-- (2.9.1) WUBER HOUR: its own part, so toggling/crossing 16:20 or 17:20 beacons at once
 	sigParts[18] = b.wuberHour and "wh" or ""
 	return table.concat(sigParts, "|")
@@ -1809,6 +1832,7 @@ local guildSeen = {}
 function W.GuildRideWith(d)
 	if type(d) == "table" and type(d.raw) == "table" then d = d.raw end -- a screen's driver view (UI.Driver): its heard row
 	if type(d) ~= "table" or not d.guildHouse or not d.key or not W.VerAtLeast(d.ver, PROMISED) then return false end
+	if d.freeAll then return true end
 	local t = now()
 	local kept = guildSeen[d.key]
 	if kept and t - kept.at < 30 then return kept.yes end
@@ -1929,7 +1953,7 @@ local function beaconArgs(b, to, on)
 	local glow = b.glow
 	if type(glow) == "string" and glow:match("^[0-9X]$") then tail[14] = glow end
 	-- (2.8.2) field 31 "1" = this driver's guild rides on the house (no guild name is sent; absent: off). Field 30 (tail[14]) is GLOW UP's (above)
-	if b.guildHouse then tail[15] = "1" end
+	if b.guildHouse then tail[15] = b.freeAll and "2" or "1" end
 	-- (2.9.1) field 33 (tail[17]) "1" = WUBER HOUR active (nil when off so non-WUBER-HOUR beacons stay 32 fields)
 	if b.wuberHour == true then tail[17] = "1" end
 	-- (2.9.6) field 34 (tail[18]) "1" = I hold the proof of the VIG mark (Net.Vig)

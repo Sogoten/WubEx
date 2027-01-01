@@ -141,7 +141,7 @@ local function againOffer(o, arg)
 	end
 	local fee = tonumber(c.fee) or 0
 	out.arg.fee = fee
-	if fee > 0 then out.label = WORDS.again .. " \194\183 " .. W.Money(fee) end
+	if fee > 0 then out.label = WORDS.again .. " \194\183 " .. Eats.FeeText(fee) end
 	local need = W.DriverList.Needs(fee) -- (3.0.0: the buyer has less gold than that)
 	if not shop.stillOffered(c, o.rows) then out.off = W.Lf("%s is out of stock", W.ShowName(tostring(o.mageName or "?"), "mage", "as"))
 	elseif need then
@@ -159,7 +159,7 @@ local function buyerData(arg, out)
 		local warn, notMage = Eats.TradeWarning(o.id)
 		-- (2.9.6) under somebody else's trade the page never says how much to type
 		out.pay, out.warning, out.near = not notMage and Eats.ByHandText(o) or nil, warn or nil, near(o)
-		out.deal = not notMage and { me = WORDS.you, price = W.MoneyShown(o.fee), mage = W.ShowName(tostring(o.mageName or "?"), "mage", "as"), goods = Con.Goods(o.rows) } or nil
+		out.deal = not notMage and { me = WORDS.you, price = Eats.FeeText(o.fee, true), mage = W.ShowName(tostring(o.mageName or "?"), "mage", "as"), goods = Con.Goods(o.rows) } or nil
 		local waited = (W.Num(GetTime()) or 0) - (tonumber(o.acceptedAt) or 0)
 		-- (a Mage who is known to be far away: never. The button would end an order that is on its way)
 		if out.near or arg.near == o.id or waited >= LATER and not placed(o) then out.got = { label = WORDS.got, act = "got", arg = o.id }
