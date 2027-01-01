@@ -505,7 +505,6 @@ local function netBeacon()
 	out.rank = rank >= 1 and math.floor(rank) or nil -- 2.4: D field 22, verified summons (nil when 0)
 	out.onCall = call("CrewOnCall") == true or nil -- 2.6.2: D field 24, "Open with my crew on call"
 	out.guildHouse = call("GuildHouseOn") == true or nil -- 2.8.2: D field 31, "Guild rides on the house"
-	out.freeAll = call("FreeRidesOn") == true or nil -- WubEx: D field 31 "2", free for everyone
 	out.ahead = (state == "open" and ahead >= 1 and ahead <= (DR.MAX_AHEAD or 2)) and ahead or nil -- 2.7.2: D field 28, riders ahead (1 or 2)
 	out.glow = (type(DR.GlowWire) == "function" and DR.GlowWire()) or nil -- 2.9.0: D field 30, GLOW UP (nil: not sent; Drive.Glow missing after a /reload: nil)
 	out.wuberHour = call("WuberHourActive") == true or nil -- 2.9.1: D field 33, WUBER HOUR active

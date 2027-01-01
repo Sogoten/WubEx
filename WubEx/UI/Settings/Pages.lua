@@ -112,7 +112,7 @@ end
 
 -- Mod.Value(id) -> how a setting stands now. A driver's options ("drive." and their name) that are on only when they say so:
 local OPT = {}
-for id in ("autoInvite freeRides guildHouse autoPublic autoReply writeEnglish takeTurns chooseCaster awayGuard clickersOffline crewOnCall autoAccept shareNotes "
+for id in ("autoInvite guildHouse autoPublic autoReply writeEnglish takeTurns chooseCaster awayGuard clickersOffline crewOnCall autoAccept shareNotes "
 	.. "watchPublic watchBounty acceptUnder autoTrade remindPay allowScrollHop needShards raidsum raidclick summonCallout"):gmatch("%S+") do
 	OPT["drive." .. id] = id
 end
@@ -264,7 +264,6 @@ function PAGES.driving()
 				W.L["Invites whisperers and app requests, 1.5 s apart. A place you don't summon to waits in your list. Off: click a name to invite."],
 				{ note = NOTES.inviteNote, mark = asked() }),
 			-- (2.8.2) off by default; Drive.Net checks the guild roster as each ride is taken
-			switch("drive.freeRides", W.L["Free rides for everyone"], W.L["Everyone you summon rides free."]),
 			switch("drive.guildHouse", W.L["Guild rides on the house"], W.L["Guildies who book you with WubEx ride free. Everyone else pays your normal price."]),
 			switch("advertOnline", W.L["Post an advert when I go online"], W.L["One line in public chat, by the same click."],
 				W.L["Opening also posts one advert line in public chat. At most once every 15 minutes. Never in combat, never without your click. Change the words in Messages."]),
@@ -343,10 +342,13 @@ local function price()
 		-- (no example stands in this box: a grey "10" in an empty one reads as if it were set)
 		item("short", "drive.lowestPrice", W.L["Lowest price I accept"], tells and W.L["Empty: off."] or W.L["Empty: lower offers are skipped."],
 			W.L["Someone in public chat or in a whisper who offers less than your price, but at least this, gets the ride for what they offered, and the whisper back names their price. Less than this is skipped. Empty: every offer below your price is skipped."],
-			{ room = 96, max = 16, mark = asked(), note = W.Lf("WubEx's lowest fare is %s.", W.Money(W.MIN_PRICE)) }),
+			{ room = 96, max = 16, mark = asked(), note = W.Lf("WubEx's lowest fare is %s, except during WUBER HOUR.", W.Money(W.MIN_PRICE)) }),
 		-- (3.0.2: back) a lower price for a rider who has had enough rides from this driver; off until both numbers are set
 		item("short", "drive.regularsAfter", W.L["Regulars: rides needed"], regularsSub, regularsTip, { room = 56, max = 2 }),
 		item("short", "drive.regularsOff", W.L["Regulars: percent off"], regularsSub, regularsTip, { room = 56, max = 2 }),
+		-- (2.9.1) WUBER HOUR: auto-join every day 16:20-17:19 realm time (off by default)
+		switch("drive.wuberHourAuto", W.L["WUBER HOUR"], W.L["Join WUBER HOUR automatically (16:20-17:19 realm time, 67s cap)."], -- the row's subtitle
+			W.L["On: join WUBER HOUR every day from 16:20 to 17:19 realm time. Your fare caps at 67s during the hour and returns to your normal price at 17:20. Off: stay at your normal price unless you join for today."]), -- the row's tip
 	} }
 end
 

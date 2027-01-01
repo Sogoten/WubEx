@@ -143,17 +143,9 @@ function Eats.BeaconFee()
 	return lastBeaconFee or Eats.Fee()
 end
 
--- WubEx: a free delivery is a fee of 1 copper, so that older clients still read the beacon
-function Eats.FeeText(fee, shown)
-	if (tonumber(fee) or 0) == 1 then return W.L["Free"] end
-	if shown then return W.MoneyShown(fee) end
-	return W.Money(fee)
-end
-
--- Eats.SetFee(copper) -> true, or false for no fee, a negative one or one over the limit (0: free)
+-- Eats.SetFee(copper) -> true, or false for no fee, a negative one or one over the limit
 function Eats.SetFee(copper)
 	copper = tonumber(copper)
-	if copper == 0 then copper = 1 end
 	if not copper or copper < 1 or copper > EATS.MAX_FEE then return false end
 	local c = char()
 	if not c then return false end

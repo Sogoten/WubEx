@@ -222,7 +222,7 @@ function Mod.heard(addr, key, f, on)
 	if row.said[c.id] == B.signature(b) then return true end -- (they have it)
 	local free = (b.ahead or 0) == 0 and (b.queue or 0) == 0 and b.seats ~= 0
 	local asked = passed or not on -- (by whisper: somebody chose me, by name or as one of the best)
-	if not asked and not (free and b.guildHouse and (b.freeAll or W.InMyGuild(addr))) then
+	if not asked and not (free and b.guildHouse and W.InMyGuild(addr)) then
 		if not free and c.try < 2 or turnOf(key, c.place, b, free) > K.TOP[c.try] then
 			Mod.stats.silent = Mod.stats.silent + 1
 			return true

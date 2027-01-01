@@ -104,7 +104,7 @@ local function invitesOn()
 end
 -- (parts of other files, for the drawing: they are loaded after this one, or run under Eats.Safe)
 local function brandRow(parent) return type(Eats.Brand) == "function" and Eats.Brand(parent, 18) or CreateFrame("Frame", nil, parent) end
-local function feeText() return Eats.FeeText(Eats.Fee(), true) end
+local function feeText() return W.MoneyShown(Eats.Fee()) end
 local function titleTip() return Eats.TitleTip() end
 local function again() Eats.Safe("orders-places", Eats.RefreshConsole) end
 local function drawTrack(holder, inner) if type(Eats.DrawTrack) == "function" then Eats.DrawTrack(holder, inner) end end
@@ -334,7 +334,6 @@ local function setFee(text)
 	else
 		say(nil)
 		local copper = W.ParseMoney(text)
-		if type(text) == "string" and text:lower():match("^%s*free%s*$") then copper = 0 end
 		if copper then Eats.SetFee(copper) end
 	end
 	refresh()

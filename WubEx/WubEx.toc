@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: WubEx 1.1.0
+## Title: WubEx 1.0.2
 ## Notes: Call a summon like a ride: see which Warlocks are online, where they are and their price, and request one with a click. Warlocks can drive too.
 ## Author: Anita Lift (Wuber), Sogoten (WubEx)
 ## X-License: GPL-3.0-only

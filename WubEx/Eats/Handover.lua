@@ -113,7 +113,6 @@ end
 function Eats.ByHandText(o)
 	if type(o) ~= "table" or o.state ~= "accepted" then return nil end
 	if o.role == "mage" then return W.Lf("Right-click %s's portrait, then Trade.", W.ShowName(tostring(o.buyerName or "?"), "rider", "as")) end -- drawn by a T.Para line (wraps; the console grows)
-	if tonumber(o.fee) == 1 then return W.L["Free"] end
 	return W.Lf("Type %s", W.MoneyShown(o.fee)) -- drawn by a T.Para line (wraps; the card grows)
 end
 

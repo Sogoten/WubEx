@@ -56,7 +56,7 @@ Wuber = W -- the one global (also read by tests and by /dump)
 -- says the plain number.
 W.VERSION = "4.2.0"
 -- WubEx's own release number, shown to players. W.VERSION above stays the network version.
-W.DISPLAY_VERSION = "1.1.0"
+W.DISPLAY_VERSION = "1.0.2"
 -- A TEST install (the build the maintainer looks at in the game before it is published) is marked by one toc line,
 -- "## X-Wuber-Test-Build: 1", that tools/test-build.py writes into the installed Wuber.toc only; the published zip
 -- never has it (tools/make_release_zip.py refuses one that does). W.VERSION stays the plain number, because Leylines
@@ -193,7 +193,7 @@ function W.UnlockVig(code)
 end
 -- (3.0.0) What a player may SET and what is still HEARD from others are two numbers. An older Wuber lets its driver ask 50s
 -- and its rider offer 50s, WUBER HOUR is 67s and a regular's own price may be under 1g: these are listed, booked and paid as said.
-W.MIN_PRICE = 5000      -- 50s: the lowest fare a driver can set and a rider can offer (WUBER HOUR: W.WUBER_HOUR_PRICE)
+W.MIN_PRICE = 10000     -- 1g: the lowest fare a driver can set and a rider can offer (WUBER HOUR: W.WUBER_HOUR_PRICE)
 W.MIN_PRICE_HEARD = 5000 -- 50s: the lowest fare that counts in a message, a request, an agreed ride or a saved one; a driver
                         -- beaconing less is not shown to riders at all. No player's own setting is held to this one.
 W.TIMEGOLD_ON = true     -- 2.7.0: "time is gold" (W.OwnWay): fly-or-summon from the flight paths this character has; false = the old lines
@@ -594,7 +594,7 @@ W.SEEDS = {
 	["US-HC"] = {},
 }
 -- END SEEDS
-W.SEED_FOUNDERS = { "Anita Lift", "Farra Way", "Hayley Cab", "Wuber Rocks" } -- = W.CREATOR, as names
+W.SEED_FOUNDERS = { "Anita Lift", "Farra Way", "Hayley Cab", "WubEx Rocks" } -- = W.CREATOR, as names
 do
 	local list = W.SEEDS[W.FOUNDER_RULESET] or {}
 	W.SEEDS[W.FOUNDER_RULESET] = list
@@ -986,7 +986,6 @@ end
 
 -- "pre" (16:15-16:19: 975 <= mins < 980), "active" (16:20-17:19: 980 <= mins < 1040), or nil.
 function W.WuberHourWindow()
-	if true then return nil end -- WubEx 1.1.0: WUBER HOUR is removed
 	local mins = W.RealmClock()
 	if not mins then return nil end
 	if mins >= 975 and mins < 980 then return "pre" end
@@ -997,7 +996,6 @@ end
 -- (2.9.6) Whether a driver's word that it is WUBER HOUR for them counts now: inside the hour by the realm's clock, and a minute
 -- at both ends (two clients may read the clock's minute a moment apart). No sane clock yet: no.
 function W.WuberHourHeard()
-	if true then return false end -- WubEx 1.1.0: no special standing for other users' WUBER HOUR
 	local mins = W.RealmClock()
 	return mins ~= nil and mins >= 979 and mins < 1041
 end

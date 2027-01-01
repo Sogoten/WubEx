@@ -1808,7 +1808,7 @@ function DR.SetOpt(key, value)
 	end
 	if key == "ritual" then DR.lastCd = nil end
 	if key == "acceptUnder" and DR.SettleShort then DR.SettleShort() end
-	if (key == "guildHouse" or key == "freeRides") and DR.GuildHouseSweep then DR.GuildHouseSweep() end -- (2.9.6) the riders already here too
+	if key == "guildHouse" and DR.GuildHouseSweep then DR.GuildHouseSweep() end -- (2.9.6) the riders already here too
 	if key == "clickersOffline" or key == "crewOnCall" then DR.AutoPauseCheck() end -- (2.5.1/2.6.2) the crew pause lifts or comes back at once
 	W.Fire("SETTINGS", "drive." .. key)
 	DR.Changed()

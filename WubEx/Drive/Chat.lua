@@ -500,7 +500,7 @@ local function filledAs(service, kind, c, draft, limit)
 	if house and kind == "greet" and written == DR.TEMPLATES.greet then
 		-- Wuber's own greeting asks for a trade: here two sentences that say there is none. A greeting the driver wrote stays as it is.
 		local L = out().L
-		local line = W.Clean(L[DR.Opt("freeRides") and "This ride is free: nothing to pay, no trade." or "On the house (guild): nothing to pay, no trade."] .. " " .. fill(L[DR.TEMPLATES.raidsum], vars), 4000)
+		local line = W.Clean(L["On the house (guild): nothing to pay, no trade."] .. " " .. fill(L[DR.TEMPLATES.raidsum], vars), 4000)
 		if #line <= limit or DR.WritesEnglish() then return line, true end
 		return nil
 	end

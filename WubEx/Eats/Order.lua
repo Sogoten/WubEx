@@ -966,6 +966,6 @@ function Eats.OfferText(o)
 	else
 		who = W.Lf("%s in %s", W.ShowName(tostring(o.buyerName or "?"), "rider", "as"), zone)
 	end
-	return who, offerRowsText(o), W.Lf("Fee: %s", Eats.FeeText(o.fee, true)),
+	return who, offerRowsText(o), W.Lf("Fee: %s", W.MoneyShown(o.fee)),
 		o.state == "accepted" and WORDS.mageAccepted or (o.state ~= "waiting" and (WORDS[o.state] or WORDS.bcancel)) or nil
 end

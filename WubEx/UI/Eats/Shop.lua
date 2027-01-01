@@ -133,7 +133,7 @@ Mod.listed = listed
 local function whereOf(c) return c.sameZone and WORDS.here or OrderMod.zoneName(c.map) or nil end
 -- "Miarosalind \194\183 In your zone \194\183 15s": the list's row, and what the card says of the one Mage there is
 local function rowLabel(c)
-	return W.ShowName(tostring(c.name), "mage", "as") .. DOT .. (whereOf(c) or "?") .. DOT .. Eats.FeeText(c.fee, true)
+	return W.ShowName(tostring(c.name), "mage", "as") .. DOT .. (whereOf(c) or "?") .. DOT .. W.MoneyShown(c.fee)
 end
 Mod.rowLabel = rowLabel
 
@@ -221,7 +221,7 @@ local function listData(arg, out)
 		local where, water, food = whereOf(c), offers(c, "water"), offers(c, "food")
 		local brings = water and food and WORDS.water .. DOT .. WORDS.food or water and WORDS.water or WORDS.food
 		out.mages[i] = { id = c.key, name = W.ShowName(tostring(c.name), "mage", "as"), where = where, fee = c.fee or 0, has = hasChosen(c, arg),
-			sub = (where and where .. "\n" or "") .. brings, price = Eats.FeeText(c.fee, true),
+			sub = (where and where .. "\n" or "") .. brings, price = W.MoneyShown(c.fee),
 			pick = { label = WORDS.order, style = #list == 1 and "primary" or nil, act = "pick", arg = { card = arg.card, key = c.key } } }
 	end
 	return out
@@ -262,7 +262,7 @@ local function sheetData(arg, out, c)
 	local water, food = offers(c, "water") and clampCount(arg.water, most()) or 0, offers(c, "food") and clampCount(arg.food, most()) or 0
 	local total, fee, where = water + food, tonumber(c.fee) or 0, whereOf(c)
 	out.mage = { id = c.key, name = W.ShowName(tostring(c.name), "mage", "as"), where = where, fee = fee,
-		sub = titleOf(c) .. (where and DOT .. where or ""), price = fee > 0 and Eats.FeeText(fee) or nil }
+		sub = titleOf(c) .. (where and DOT .. where or ""), price = fee > 0 and W.Money(fee) or nil }
 	out.water, out.food = kindData(arg, c, "water", total), kindData(arg, c, "food", total)
 	out.old = Eats.RANKS and Eats.MyLevel() ~= nil and c.maxWater == nil and c.maxFood == nil and WORDS.oldMage or nil
 	out.cap = total >= most() and WORDS.cap or nil
@@ -272,7 +272,7 @@ local function sheetData(arg, out, c)
 		if water > 0 then rows[1] = { item = out.water.item, stacks = water } end
 		if food > 0 then rows[#rows + 1] = { item = out.food.item, stacks = food } end
 		-- (it has just not gone out: the button is there for another try, but it is not what the page asks for)
-		out.order = { style = arg.why == "send" and "dark" or nil, label = fee > 0 and WORDS.order .. DOT .. Eats.FeeText(fee) or WORDS.order, act = "order",
+		out.order = { style = arg.why == "send" and "dark" or nil, label = fee > 0 and WORDS.order .. DOT .. W.Money(fee) or WORDS.order, act = "order",
 			arg = { card = arg.card, from = "order", key = c.key, fee = fee, rows = rows } }
 		-- (3.0.0) why it can't be pressed now, on the button itself: the buyer is where no Mage gets in, has less gold than that, or took an order back a moment ago
 		local need, wait = W.DriverList.Needs(fee), Eats.WaitLeft(c.key)
