@@ -2,6 +2,25 @@
 
 WubEx is a modified fork of Wuber (Copyright (c) 2026 Anita Lift), licensed under GPL-3.0-only.
 
+## 1.1.0
+
+### Added
+- Free services. Warlocks: "Free rides for everyone" (Settings, Driving). After 3 minutes of being Free a driver ranks as the cheapest. Mages: set the fee to 0 or "free". Rogues: a price of 0 shows as "Free".
+
+### Changed
+- The lowest summon fare is 50s (was 1g).
+- A lowered price counts for the list order after 3 minutes (was 10).
+- "cheap" and "cheapest" are allowed in service names.
+
+### Removed
+- WUBER HOUR: the 4:20 fare cap, its setting, its list priority and its medals.
+
+### Fixed
+- One built-in founder name was broken by the rename to WubEx.
+
+### Good to know
+- Users of Wuber or older versions still see a free Warlock's listed fare, and a free Mage as 1c.
+
 ## 1.0.2
 - Picklock: the game flashes on any whisper, group invite or trade while you are online.
 
